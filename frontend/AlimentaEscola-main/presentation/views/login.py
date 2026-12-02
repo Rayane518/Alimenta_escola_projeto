@@ -1,5 +1,4 @@
 
-
 from pathlib import Path
 
 import requests
@@ -76,21 +75,19 @@ def mostrar_login():
                 "Verifique se o backend está funcionando."
             )
 
-    st.caption(
-        "O cadastro do gestor é realizado pelo administrador "
-        "responsável pela instalação do sistema."
-    )
-
 
 def render():
-    _, coluna, _ = st.columns([1, 1.5, 1])
+    _, coluna, _ = st.columns([1, 2, 1])
 
     with coluna:
         if LOGO.exists():
-            _, centro, _ = st.columns([1, 1, 1])
+            _, coluna_logo, _ = st.columns([0.05, 1, 0.05])
 
-            with centro:
-                st.image(str(LOGO), width=220)
+            with coluna_logo:
+                st.image(
+                    str(LOGO),
+                    width=500
+                )
 
         mostrar_login()
         aviso = st.session_state.pop("aviso_logout", None)
@@ -107,4 +104,3 @@ def render():
         """,
         unsafe_allow_html=True
     )
-

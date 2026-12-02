@@ -9,7 +9,6 @@ from infrastructure.api import auth_api
 BASE_DIR = Path(__file__).resolve().parent.parent
 LOGO = BASE_DIR / "assets" / "logo_alimenta_escola.png"
 
-
 PAGINAS_CADASTRO = {
     "Cardápios": ("Cadastro de cardápios", ":material/restaurant:"),
     "Turmas": ("Cadastro de turmas", ":material/groups:"),
@@ -67,7 +66,6 @@ def logout():
                 "Sessão local encerrada, mas não foi possível "
                 "confirmar o logout no servidor."
             )
-
 
 
 def aplicar_estilos_sidebar():
@@ -192,7 +190,7 @@ def render_sidebar():
 
     with st.sidebar:
         if LOGO.exists():
-            st.image(str(LOGO), width=95)
+            st.image(str(LOGO), width=150)
 
         st.markdown(
             '<div class="side-divider"></div>',
